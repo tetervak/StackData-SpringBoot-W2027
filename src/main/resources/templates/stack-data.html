@@ -2,50 +2,65 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
-    <link rel="stylesheet" href="../static/css/main.css" th:href="@{css/main.css}">
-    <link rel="stylesheet" href="../static/css/footer.css" th:href="@{css/footer.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css}">
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
     <title>Stack Data</title>
 </head>
 <body>
-<header th:fragment="stack-header">
+<header th:fragment="stack-header" class="container d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
     <h1>Stack Data</h1>
 </header>
-<main>
-    <form method="post" th:action="@{/process}">
-        <p>
-            <label for="p">Value</label>
-            <input id="p" th:name="pushed" th:value="${popped}">
-        </p>
-        <p>
-            <input type="hidden" th:name="todo" th:value="Push">
-            <button type="submit">Push&nbsp;&darr;</button>&nbsp;
-        </p>
-    </form>
-    <h3>Stack Content</h3>
-    <div th:unless="${items.isEmpty()}">
-        <form method="post" th:action="@{process}">
-            <p>
-                <input type="hidden" th:name="todo" th:value="Pop">
-                <button type="submit">Pop&nbsp;&uarr;</button>
-            </p>
-        </form>
-        <table>
-            <tr>
-                <th>Order</th>
-                <th>Value</th>
-            </tr>
-            <tr th:each="item: ${items}">
-                <td th:text="${item.order}">1</td>
-                <td th:text="${item.value}">Item-1</td>
-            </tr>
-        </table>
+<main class="container d-flex flex-column align-items-center">
+    <div class="card" style="width: 16rem;">
+        <div class="card-header text-primary">Push Value</div>
+        <div class="card-body">
+            <form method="post" th:action="@{/process}">
+                <div class="mb-3">
+                        <label for="p" class="col-form-label">Value</label>
+                        <input id="p" th:name="pushed" th:value="${popped}" class="form-control">
+                </div>
+                <input type="hidden" th:name="todo" th:value="Push">
+                <button type="submit" class="btn btn-primary">Push&nbsp;<i class="bi bi-arrow-bar-down"></i></button>
+            </form>
+        </div>
     </div>
-    <p th:if="${items.isEmpty()}" class="message">
-        The Stack Is Empty
-    </p>
+   <div class="card mt-4" style="width: 16rem;">
+       <div class="card-header text-success">Stack Content</div>
+       <div class="card-body" th:unless="${items.isEmpty()}">
+           <form method="post" th:action="@{process}">
+               <input type="hidden" th:name="todo" th:value="Pop">
+               <button type="submit" class="btn btn-success mb-3">Pop&nbsp;<i class="bi bi-arrow-bar-up"></i></button>
+           </form>
+           <table class="table table-bordered">
+               <thead>
+                   <tr class="table-primary">
+                       <th class="text-center">Order</th>
+                       <th class="text-center">Value</th>
+                   </tr>
+               </thead>
+               <tbody>
+                   <tr th:each="item: ${items}">
+                       <td th:text="${item.order}" class="text-center">1</td>
+                       <td th:text="${item.value}" class="text-center">Item-1</td>
+                   </tr>
+               </tbody>
+           </table>
+       </div>
+       <div th:if="${items.isEmpty()}" class="card-body">
+           <div class="alert alert-warning message" role="alert">
+               The Stack Is Empty
+           </div>
+       </div>
+   </div>
+
+
 </main>
-<footer th:fragment="stack-footer">
-    Sheridan College&nbsp;&nbsp;<span class='hart'>&#9825;</span>&nbsp;&nbsp;2026
+<footer th:fragment="stack-footer" class="container d-flex flex-column flex-wrap align-items-center py-3 mt-4 border-top">
+    <div>PROG27545 / Web Application Design and Implementation</div>
+    <div>Sheridan College, Alexander Tetervak</div>
 </footer>
 </body>
 </html>
